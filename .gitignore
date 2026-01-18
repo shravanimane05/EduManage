@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.local
+.DS_Store
+*.log
+.idea
+.vscode
+build/
+dist/
+coverage/
+.cache
+.next
+*.swp
+*.swo
+package-lock.json
+yarn.lock
+.parcel-cache/

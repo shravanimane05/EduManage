@@ -1,0 +1,17 @@
+PRN,Name,CGPA,Attendance,Backlogs,Semester,Division
+PRN12345,John Doe,8.5,92,0,6,A
+PRN12346,Jane Smith,6.8,70,2,6,B
+PRN12347,Mike Johnson,7.5,85,1,6,A
+PRN12348,Sarah Williams,9.2,95,0,6,A
+PRN12349,Robert Brown,5.5,60,3,6,C
+PRN12350,Emily Davis,8.1,88,0,6,A
+PRN12351,David Wilson,6.2,65,2,6,B
+PRN12352,Lisa Anderson,7.8,82,1,6,A
+PRN12353,James Martin,5.0,55,4,6,C
+PRN12354,Mary Garcia,8.9,91,0,6,A
+PRN12355,Christopher Lee,6.5,72,1,6,B
+PRN12356,Patricia White,7.2,80,2,6,B
+PRN12357,Daniel Harris,8.7,90,0,6,A
+PRN12358,Nancy Clark,5.8,58,3,6,C
+PRN12359,Matthew Lewis,7.9,87,1,6,A
+PRN12360,Barbara Walker,8.3,89,0,6,A

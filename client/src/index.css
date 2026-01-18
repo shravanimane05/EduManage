@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  background-color: #BDE8F5; /* Matches edu-light */
+  font-family: 'Inter', sans-serif;
+}
+
+/* Add this to handle the "glass" effect used in dashboards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+}
+
+/* Add this to handle the "glass" effect used in dashboards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+}
