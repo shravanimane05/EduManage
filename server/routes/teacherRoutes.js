@@ -5,6 +5,41 @@ const queryController = require('../controllers/queryController');
 const aiController = require('../controllers/aiController');
 const uploadController = require('../controllers/uploadController');
 
+// Lightweight in-memory rate limit (per process). Helps prevent burning Gemini quota.
+function createRateLimiter({ windowMs, maxRequests }) {
+    const buckets = new Map();
+
+    return (req, res, next) => {
+        const now = Date.now();
+        const ip = req.ip || req.connection?.remoteAddress || 'unknown';
+        const entry = buckets.get(ip) || { windowStart: now, count: 0 };
+
+        if (now - entry.windowStart >= windowMs) {
+            entry.windowStart = now;
+            entry.count = 0;
+        }
+
+        entry.count += 1;
+        buckets.set(ip, entry);
+
+        if (entry.count > maxRequests) {
+            const retryAfterSeconds = Math.max(1, Math.ceil((windowMs - (now - entry.windowStart)) / 1000));
+            res.set('Retry-After', String(retryAfterSeconds));
+            return res.status(429).json({
+                message: 'Rate limit exceeded for chat. Please wait and retry.',
+                retryAfterSeconds,
+            });
+        }
+
+        next();
+    };
+}
+
+const chatRateLimiter = createRateLimiter({
+    windowMs: Number(process.env.CHAT_RATE_WINDOW_MS || 60_000),
+    maxRequests: Number(process.env.CHAT_RATE_MAX || 6),
+});
+
 // Setup multer for file uploads
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
@@ -47,6 +82,9 @@ router.get('/queries', queryController.getAllQueries);
 router.patch('/query/:id', queryController.updateQuery);
 
 // Gemini Chatbot interaction
-router.post('/chat', aiController.getGeminiResponse);
+router.post('/chat', chatRateLimiter, aiController.getGeminiResponse);
+
+// Gemini Health Check
+router.get('/chat/health', aiController.checkGeminiHealth);
 
 module.exports = router;

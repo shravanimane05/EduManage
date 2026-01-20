@@ -38,9 +38,23 @@ const Chatbot = () => {
       setMessages(prev => [...prev, botMsg]);
     } catch (error) {
       console.error("Chatbot Error:", error);
+      const status = error?.response?.status;
+      const serverMessage =
+        error?.response?.data?.message ||
+        error?.response?.data?.error ||
+        error?.message;
+
+      let friendly = "I'm having trouble connecting to the server. Please check if the backend is running on port 5000.";
+      if (status === 429) {
+        friendly =
+          "Gemini quota is currently exhausted for this API key/project. Please enable Gemini API billing/quota in Google AI Studio (or wait and retry).";
+      } else if (serverMessage) {
+        friendly = String(serverMessage);
+      }
+
       setMessages(prev => [...prev, { 
         role: 'bot', 
-        text: "I'm having trouble connecting to the server. Please check if the backend is running on port 5000." 
+        text: friendly 
       }]);
     } finally {
       setLoading(false);
